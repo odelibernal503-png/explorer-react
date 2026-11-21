@@ -1,59 +1,48 @@
 # 🌸 🌍 Explorer App | React & TypeScript 🎀
 
-> Aplicación web moderna que desarrollé como parte de mi **Segundo Examen Parcial** de la carrera de Ingeniería en Desarrollo de Software en la UNIVO. Diseñé esta plataforma para explorar de forma dinámica información de distintos países mediante búsqueda reactiva, filtros por región y una interfaz totalmente adaptable.
+> Aplicación web moderna desarrollada para el **Laboratorio 3** de la carrera de Ingeniería en Desarrollo de Software en la Universidad de Oriente (UNIVO). Permite explorar información detallada de países de distintos continentes mediante búsqueda reactiva, filtros combinados por región, navegación dinámica con React Router y una interfaz totalmente adaptable.
 
 ---
 
-## 🌷🚀 Tecnologías y Herramientas que Utilizé
-Para construir este proyecto, elegí un stack moderno enfocado en componentes reutilizables, tipado estricto y una excelente experiencia de usuario:
+## 🌷🚀 Tecnologías y Herramientas Utilizadas
 
-* **React 18+** utilizando componentes funcionales y gestión de estado con `useState`.
-* **TypeScript** para asegurar un tipado robusto tanto en las props y eventos como en las estructuras de datos (`Country`).
-* **Tailwind CSS v4** para diseñar una interfaz adaptable, moderna y limpia.
-* **Vite** como empaquetador y entorno de desarrollo de alto rendimiento.
-* **pnpm** como mi gestor de paquetes principal.
+- **React 18+:** Componentes funcionales y gestión de estado modular.
+- **TypeScript:** Tipado estricto en interfaces (`Country`, `CountryDetail`), props, eventos y hooks personalizados.
+- **React Router (`react-router-dom`):** Navegación SPA sin recarga completa y rutas dinámicas (`/country/:code`).
+- **Tailwind CSS v4:** Diseño responsivo, tema claro/oscuro y estilizado limpio.
+- **Vite:** Entorno de desarrollo rápido y empaquetado optimizado para producción.
+- **pnpm:** Gestor de paquetes.
 
 ---
 
 ## ✨💖 Características Principales
-* **Búsqueda Reactiva:** Implementé un filtrado en tiempo real por nombre de país que se conecta directamente al estado de la aplicación.
-* **Filtro por Región:** Diseñé un selector controlado para aislar regiones geográficas específicas (*Africa, Americas, Asia, Europe, Oceania*).
-* **Componentes Controlados y Estado Compartido:** Estructuré la arquitectura para que el estado global resida en el componente padre (`App.tsx`) y se comunique hacia los componentes hijos (`SearchBar`, `RegionFilter`) mediante *callbacks* fuertemente tipados.
-* **Atomic Design:** Organicé los componentes de manera modular siguiendo los principios de Atomic Design (átomos, moléculas y organismos como `CountryGrid`, `CountryCard`, `Header`).
-* **Manejo de Estados Vacíos:** Añadí un contador dinámico de resultados en tiempo real y una vista de "Sin coincidencias" amigable que incluye un botón para restablecer los filtros de inmediato.
-* **Diseño Adaptativo (Responsive):** La interfaz se adapta de manera fluida desde pantallas móviles hasta monitores de escritorio (mostrando hasta 4 tarjetas por fila).
+
+- **Búsqueda y Filtro Combinados:** Filtrado en tiempo real por nombre de país y región geográfica (*Africa, Americas, Asia, Europe, Oceania*), con contador dinámico de resultados y botón para restablecer filtros.
+- **Rutas Dinámicas y Vista de Detalle (`/country/:code`):** Navegación fluida hacia la ficha completa de cada país (población, región, subregión, capital, dominio TLD, monedas, idiomas y países fronterizos) con botón de regreso y soporte para apertura directa por URL.
+- **Custom Hooks Reutilizables:** Lógica desacoplada en `useCountries`, `useSearch` y `useCountryDetail`.
+- **Arquitectura Modular (Atomic Design):** Organización en átomos, moléculas, organismos (`Header`, `CountryGrid`, `SearchBar`, `RegionFilter`) y páginas (`HomePage`, `CountryDetailPage`).
+- **Estados de Interfaz Completos:** Manejo visual claro para estados de carga, error con opción de reintentar y búsqueda sin coincidencias.
+- **Diseño Adaptativo (Responsive):** Adaptación fluida desde dispositivos móviles (375 px) hasta pantallas de escritorio.
+
+---
+
+## 📸 Capturas de la Aplicación
+
+### Vista del Listado y Filtros
+![Vista del listado de países](./docs/captura1.png)
+
+### Vista de Detalle de un País (`/country/:code`)
+![Vista de detalle del país](./docs/captura2.png)
+
+### Vista Responsiva en Teléfono
+![Vista responsiva en teléfono](./docs/telefono.png)
+
+### Catálogo Completo de Países
+![Catálogo completo de países](./docs/localhost_5173.png)
 
 ---
 
 ## 📦 🌸 Instalación y Ejecución Local
 
-Si deseas clonar y probar el proyecto en tu máquina local, solo sigue estos pasos:
-
-1. **Clona el repositorio:**
+1. **Clonar el repositorio:**
    git clone [https://github.com/odelibernal503-png/explorer-react.git](https://github.com/odelibernal503-png/explorer-react.git)
-
-   Entra al directorio del proyecto: cd explorer-react
-
-   Instalar las dependencias: pnpm install
-
-   Inicia el servidor de desarrollo: pnpm run dev
- 
-   Abrir el navegador favorito y entrar a http://localhost:5173
-
-   explorer-react/
-├── src/
-│   ├── components/
-│   │   ├── atoms/         # Componentes base e independientes
-│   │   ├── molecules/     # Componentes compuestos
-│   │   └── organisms/     # Organismos complejos (Header, CountryGrid, SearchBar, RegionFilter)
-│   ├── data/              # Datos de demostración (countries-demo.ts)
-│   ├── types/             # Interfaces y tipos de TypeScript (country.ts)
-│   ├── utils/             # Lógica y funciones de filtrado (filter.ts)
-│   ├── App.tsx            # Componente principal y gestión del estado global
-│   └── main.tsx           # Punto de entrada de la aplicación
-├── public/                # Recursos estáticos
-├── README.md              # Documentación y descripción del proyecto
-└── package.json           # Dependencias y scripts de configuración
-
-## 👩‍💻:✨🌸🎀Autoría
-Proyecto desarrollado y programado con dedicación por Jekssy Odeli Bernal Montesinos — Estudiante de Ingeniería en Desarrollo de Software en la Universidad de Oriente (UNIVO).
