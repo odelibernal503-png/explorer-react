@@ -1,4 +1,4 @@
-import type { JSX } from 'react';
+import { useCallback, type JSX } from 'react';
 import { useCountries } from '../hooks/useCountries';
 import { useSearch } from '../hooks/useSearch';
 import { Header } from '../components/organisms/Header';
@@ -22,6 +22,19 @@ export function HomePage({ onSelectCountry }: HomePageProps): JSX.Element {
   } = useSearch(countries);
 
   const hasActiveFilters: boolean = query !== '' || region !== '';
+
+  const handleSelect = useCallback(
+    (code: string): void => {
+      const normalizedCode: string = code.trim().toUpperCase();
+
+      if (!normalizedCode) {
+        return;
+      }
+
+      onSelectCountry(normalizedCode);
+    },
+    [onSelectCountry],
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fdf2f2] font-sans text-neutral-900 dark:bg-slate-900 dark:text-white">
@@ -90,7 +103,7 @@ export function HomePage({ onSelectCountry }: HomePageProps): JSX.Element {
             {!loading && !error && filteredCountries.length > 0 && (
               <CountryGrid
                 countries={filteredCountries}
-                onSelect={onSelectCountry}
+                onSelect={handleSelect}
               />
             )}
 

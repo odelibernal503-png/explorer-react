@@ -15,13 +15,13 @@ export function useSearch(countries: Country[]): UseSearchResult {
   const [query, setQuery] = useState<string>('');
   const [region, setRegion] = useState<string>('');
 
-  const resetFilters = useCallback(() => {
+  const resetFilters = useCallback((): void => {
     setQuery('');
     setRegion('');
   }, []);
 
-  const filteredCountries = useMemo(
-    () => filterCountries(countries, query, region),
+  const filteredCountries: Country[] = useMemo(
+    (): Country[] => filterCountries(countries, query, region),
     [countries, query, region],
   );
 
