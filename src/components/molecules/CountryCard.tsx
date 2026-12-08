@@ -46,7 +46,7 @@ export function CountryCard({
           <button
             type="button"
             onClick={() => onSelect(code)}
-            className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-orange-600"
+            className="rounded-lg bg-orange-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-800"
           >
             Ver detalles
           </button>

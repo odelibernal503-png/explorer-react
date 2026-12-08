@@ -68,7 +68,7 @@ export function HomePage({ onSelectCountry }: HomePageProps): JSX.Element {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="font-medium text-orange-600 hover:underline dark:text-orange-400"
+                  className="font-medium text-orange-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-800 dark:text-orange-400 dark:focus-visible:outline-orange-400"
                 >
                   Limpiar filtros
                 </button>
@@ -93,7 +93,7 @@ export function HomePage({ onSelectCountry }: HomePageProps): JSX.Element {
                 <button
                   type="button"
                   onClick={retry}
-                  className="mt-4 rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-orange-600"
+                  className="mt-4 rounded-lg bg-orange-700 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-800"
                 >
                   Reintentar
                 </button>
@@ -112,13 +112,13 @@ export function HomePage({ onSelectCountry }: HomePageProps): JSX.Element {
                 <p className="text-lg font-medium text-neutral-700 dark:text-neutral-300">
                   Mensaje sin coincidencias
                 </p>
-                <p className="mt-1 text-sm text-neutral-500">
+                <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
                   La muestra no contiene países que cumplan con los criterios de búsqueda seleccionados.
                 </p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-4 rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-orange-600"
+                  className="mt-4 rounded-lg bg-orange-700 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-800"
                 >
                   Restablecer filtros
                 </button>

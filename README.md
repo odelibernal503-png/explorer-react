@@ -1,11 +1,11 @@
 # 🌸 🌍 Explorer App | React & TypeScript 🎀
 
-> Aplicación web moderna desarrollada para el **Laboratorio 3** de la carrera de Ingeniería en Desarrollo de Software en la Universidad de Oriente (UNIVO). Permite explorar información detallada de países de distintos continentes mediante búsqueda reactiva, filtros combinados por región, navegación dinámica con React Router y una interfaz totalmente adaptable.
+Aplicación web moderna desarrollada para el Laboratorio 3 de la carrera de Ingeniería en Desarrollo de Software en la Universidad de Oriente (UNIVO). Permite explorar información detallada de países de distintos continentes mediante búsqueda reactiva, filtros combinados por región, navegación dinámica con React Router y una interfaz totalmente adaptable.
 
----
+- **Demo en vivo (Vercel):** https://explorer-react-steel.vercel.app/
+- **Repositorio:** https://github.com/odelibernal503-png/explorer-react
 
 ## 🌷🚀 Tecnologías y Herramientas Utilizadas
-
 - **React 18+:** Componentes funcionales y gestión de estado modular.
 - **TypeScript:** Tipado estricto en interfaces (`Country`, `CountryDetail`), props, eventos y hooks personalizados.
 - **React Router (`react-router-dom`):** Navegación SPA sin recarga completa y rutas dinámicas (`/country/:code`).
@@ -13,49 +13,35 @@
 - **Vite:** Entorno de desarrollo rápido y empaquetado optimizado para producción.
 - **pnpm:** Gestor de paquetes.
 
----
-
 ## ✨💖 Características Principales
-
-- **Búsqueda y Filtro Combinados:** Filtrado en tiempo real por nombre de país y región geográfica (*Africa, Americas, Asia, Europe, Oceania*), con contador dinámico de resultados y botón para restablecer filtros.
+- **Búsqueda y Filtro Combinados:** Filtrado en tiempo real por nombre de país y región geográfica (`Africa`, `Americas`, `Asia`, `Europe`, `Oceania`), con contador dinámico de resultados y botón para restablecer filtros.
 - **Rutas Dinámicas y Vista de Detalle (`/country/:code`):** Navegación fluida hacia la ficha completa de cada país (población, región, subregión, capital, dominio TLD, monedas, idiomas y países fronterizos) con botón de regreso y soporte para apertura directa por URL.
 - **Custom Hooks Reutilizables:** Lógica desacoplada en `useCountries`, `useSearch` y `useCountryDetail`.
-- **Arquitectura Modular (Atomic Design):** Organización en átomos, moléculas, organismos (`Header`, `CountryGrid`, `SearchBar`, `RegionFilter`) y páginas (`HomePage`, `CountryDetailPage`).
+- **Arquitectura Modular (Atomic Design):** Organización en átomos (`Flag`, `Badge`), moléculas (`CountryCard`), organismos (`Header`, `CountryGrid`, `SearchBar`, `RegionFilter`) y páginas (`HomePage`, `CountryDetailPage`).
 - **Estados de Interfaz Completos:** Manejo visual claro para estados de carga, error con opción de reintentar y búsqueda sin coincidencias.
-- **Diseño Adaptativo (Responsive):** Adaptación fluida desde dispositivos móviles (375 px) hasta pantallas de escritorio.
+- **Diseño Adaptativo (Responsive):** Adaptación fluida desde dispositivos móviles (`375 px`) hasta pantallas de escritorio.
 
----
+## ⚡🚀 Rendimiento y Optimización (Sesión 38)
+- Optimización de renderizado y carga diferida en tarjetas y vistas mediante `React.memo`, `useCallback` y `useMemo`.
+- Evidencias y capturas de rendimiento documentadas en la carpeta `docs/`.
+
+## ♿🔍 Accesibilidad y Cumplimiento WCAG 2.2 (Sesión 39)
+Se auditaron las vistas con **axe DevTools** y **WAVE** (WebAIM), además de validar la navegación por teclado (`Tab`, `Shift + Tab`, flechas y `Enter`) y los estilos de foco (`focus-visible`):
+
+- **Inicio (`/`):** pasó de **17 incidencias** iniciales (1 crítica por falta de nombre accesible en `<select>` y 16 graves de contraste de color) a **0 incidencias** automáticas en axe DevTools tras agregar `<label htmlFor="region-filter">` / `aria-label` en `RegionFilter` y ajustar el contraste en `CountryCard` (`Ver detalles`) y `HomePage` (`Limpiar filtros`, `Reintentar` y `Restablecer filtros`).
+- **Búsqueda filtrada (ej. `"el"`):** corregido el contraste de `Limpiar filtros` sobre el fondo `#fdf2f2` (`text-orange-800` / `dark:text-orange-400`), quedando en **0 incidencias** en axe DevTools.
+- **Vista de detalle (`/country/:code`, ej. `/country/SV` y `/country/FR`):** **0 incidencias** automáticas en axe DevTools.
+- **WAVE (WebAIM):** **0 Errors** y **0 Contrast Errors** en el análisis de la aplicación.
 
 ## 📸 Capturas de la Aplicación
-
-### Vista del Listado y Filtros
-![Vista del listado de países](./docs/captura1.png)
-
-### Vista de Detalle de un País (`/country/:code`)
-![Vista de detalle del país](./docs/captura2.png)
-
-### Vista Responsiva en Teléfono
-![Vista responsiva en teléfono](./docs/telefono.png)
-
-### Catálogo Completo de Países
-![Catálogo completo de países](./docs/localhost_5173.png)
-
----
+- Vista del Listado y Filtros
+- Vista de Detalle de un País (`/country/:code`)
+- Vista Responsiva en Teléfono
+- Catálogo Completo de Países
 
 ## 📦 🌸 Instalación y Ejecución Local
-
-1. **Clonar el repositorio:**
+1. Clonar el repositorio:
+   ```bash
    git clone [https://github.com/odelibernal503-png/explorer-react.git](https://github.com/odelibernal503-png/explorer-react.git)
 
-
-   ## Optimización de renderizado (Sesión 38)
-
-- **Texto utilizado en la prueba:** `"el"` (buscador vacío al inicio y opción `"Todas las regiones"` seleccionada).
-- **Captura Antes (commit `1 / 2` en React DevTools Profiler):** ![Profiler Antes](docs/profiler-antes.png)
-- **Captura Después (commit `1 / 2` en React DevTools Profiler):** ![Profiler Después](docs/profiler-despues.png)
-- **Cantidad de tarjetas renderizadas y resultado observado:**
-  - **Antes:** se renderizaron **6** instancias de `CountryCard` en el primer commit (15.4 ms en total).
-  - **Después:** se renderizaron **3** instancias de `CountryCard` y **3** omitieron el renderizado (barras grises en el Flamegraph, bajando el tiempo total a 6.5 ms). Esto ocurre porque las tarjetas que conservaron sus props (`country`, `onSelect` e `isInitiallyVisible`) reutilizaron su renderizado, mientras que las que subieron a los primeros lugares cambiaron su prop `isInitiallyVisible` de `false` a `true`.
-- **Explicación técnica:**
-  `useCallback` estabiliza la referencia de `onSelect` (`handleSelect` en `HomePage.tsx`) para que `CountryGrid` no envíe una función nueva en cada render y `React.memo` en `CountryCard.tsx` pueda omitir re-renders innecesarios. En `useSearch.ts`, `useMemo` ejecuta `filterCountries` solo cuando cambian `countries`, `query` o `region`. Aun con memoización, algunas tarjetas vuelven a renderizarse cuando cambian sus props, como ocurre con `isInitiallyVisible` al reordenarse los índices de los resultados filtrados.
-- **Commit con los cambios:** [Ver commit en GitHub](https://github.com/odelibernal503-png/explorer-react/commit/REEMPLAZAR_HASH)
+   ver explorer-react: npm run dev
